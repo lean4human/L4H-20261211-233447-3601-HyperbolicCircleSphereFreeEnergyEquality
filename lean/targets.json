@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-233447-3601-HyperbolicCircleSphereFreeEnergyEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider a conformally coupled free scalar on $H^{p+1}\\times S^1$ with Dirichlet boundary conditions on the hyperbolic factor, and on the round sphere $S^{p+2}$. Use the zeta regularization specified below. Prove that for every positive odd integer $p$ the renormalized free energies agree.\n\n$$\nF_{\\mathrm{ren}}\\bigl[H^{p+1}\\times S^1\\bigr]\n=F_{\\mathrm{ren}}\\bigl[S^{p+2}\\bigr].\n$$",
+          "title": "Free energy equality for a hyperbolic space times a circle and a sphere",
+          "value": "The conjecture equates two explicitly evaluated zeta-renormalized free energies in every odd dimension starting at three. It yields identities among Riemann zeta values and the natural logarithm of two."
+        },
+        "zh": {
+          "statement": "考虑 $H^{p+1}\\times S^1$ 和圆球面 $S^{p+2}$ 上的共形耦合自由标量场，在乘积空间的双曲因子上施加狄利克雷边界条件。采用下述泽塔函数正则化，证明对每个正奇整数 $p$，两者的重整化自由能相等。\n\n$$\nF_{\\mathrm{ren}}\\bigl[H^{p+1}\\times S^1\\bigr]\n=F_{\\mathrm{ren}}\\bigl[S^{p+2}\\bigr].\n$$",
+          "title": "双曲空间与圆周的乘积和球面的自由能等式",
+          "value": "猜想在从三维开始的每个奇数维度比较两个显式求出的泽塔正则化自由能，由此得到黎曼泽塔值与二的自然对数之间的恒等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tatsuma Nishioka",
+          "Yoshiki Sato"
+        ],
+        "locator": "End of section four dot two dot two, on printed page thirty-two, at equation four dot fifty-two and the paragraph immediately following it.",
+        "path": "README.md",
+        "prior_credit": "Nishioka and Sato explicitly pose the circle case. Their introduction credits D. Rodríguez-Gómez and J. G. Russo for the broader conjectures. The later comparison also credits them for the equality of the finite parts in low odd dimensions.",
+        "revision": "9e3dddbad4fe20d442d50f714ea76c341850681f",
+        "sha256": "9282ffc33284b8295556bc0ac714db92fa8993d5511c84517e50f1d82ec91d4c"
+      },
+      "state": "preparing",
+      "target_digest": "d8a08acbf12013982a30b210f8367a3241932382c48666c45ab34f60e471076d"
+    }
+  }
 }
