@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider a conformally coupled free scalar on $H^{p+1}\\times S^1$ with Dirichlet boundary conditions on the hyperbolic factor, and on the round sphere $S^{p+2}$. Use the zeta regularization specified below. Prove that for every positive odd integer $p$ the renormalized free energies agree.",
+      "id": "odd-parameter-and-field",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ r : ℕ,\n    let zeta : ℕ → ℝ := fun n => (riemannZeta (n : ℂ)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $p=2r+1$ with $r\\in\\mathbb N$ and $r\\ge 0$. The hyperbolic space and the circle use the same radius. The source's zeta prescription gives only finite terms in these odd total dimensions, so there is no radius or cutoff parameter in the formulas. Let $\\zeta$ be the Riemann zeta function, and define the signed sphere coefficients $a_n$ and the hyperbolic coefficients $b_k$ by",
+      "id": "shared-radius-and-finite-parts",
+      "lean_fragment": "    let circleFreeEnergy : ℝ :=\n      -2 * volumeFactor *\n        ((Finset.range (r + 1)).sum fun k =>\n          hyperbolicPolynomial.coeff k * (Nat.factorial (2 * k + 1) : ℝ) /\n            (2 * Real.pi) ^ (2 * k + 2) *\n            (((Finset.Icc 1 k).sum fun m =>\n                zetaFactor (k + 1 - m) * zeta (2 * m) * zeta (2 * (k - m) + 3))\n              - zetaFactor (k + 1) / 2 * zeta (2 * k + 3)\n              + 2 * zetaFactor (k + 1) * zeta (2 * k + 2) * Real.log 2))\n    let gammaRatio : ℝ :=\n      (Finset.range (2 * r + 1)).prod fun j => (1 / 2 : ℝ) - (r : ℝ) + (j : ℝ)\n    let sphereFactorial : ℝ := (Nat.factorial (2 * r + 2) : ℝ)\n    let sphereFreeEnergy : ℝ :=\n      gammaRatio / (2 * sphereFactorial) * Real.log 2 +\n        ((Finset.Icc 1 (r + 1)).sum fun k =>\n          ((Finset.Icc k (r + 1)).sum fun n =>\n            let risingFactorial : ℝ :=\n              (Finset.range (2 * k)).prod fun j => ((2 * (n - k) + 1 + j : ℕ) : ℝ)\n            (-1 : ℝ) ^ (k + 1) * spherePolynomial.coeff n * (1 - 2 ^ (2 * k)) *\n              risingFactorial / (2 ^ (2 * k + 2 * n) * Real.pi ^ (2 * k) * sphereFactorial)) *\n            zeta (2 * k + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\nA_r(x)&=\\prod_{j=0}^{r}(x-j^2), & a_n&=[x^n]A_r(x),\\\\\nB_r(x)&=\\prod_{j=0}^{r-1}\\bigl(x+(j+\\tfrac12)^2\\bigr), & b_k&=[x^k]B_r(x).\n\\end{aligned}\n$$",
+      "id": "coefficient-polynomials",
+      "lean_fragment": "    let spherePolynomial : Polynomial ℝ :=\n      (Finset.range (r + 1)).prod fun j =>\n        Polynomial.X - Polynomial.C ((j : ℝ) ^ 2)\n    let hyperbolicPolynomial : Polynomial ℝ :=\n      (Finset.range r).prod fun j =>\n        Polynomial.X + Polynomial.C (((j : ℝ) + 1 / 2) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the following constants and rising factorial. Empty sums are zero and empty products are one. Here $\\log$ denotes the natural logarithm.\n\n$$\nc=\\frac{(-1)^{r+1}}{(2r+1)!},\\qquad E_t=1-2^{-2t},\\qquad\n(u)_v=\\prod_{j=0}^{v-1}(u+j),\\qquad\nG_r=(\\tfrac12-r)_{2r+1}.\n$$",
+      "id": "normalization-and-special-functions",
+      "lean_fragment": "    let volumeFactor : ℝ := (-1 : ℝ) ^ (r + 1) / (Nat.factorial (2 * r + 1) : ℝ)\n    let zetaFactor : ℕ → ℝ := fun t => 1 - 1 / (2 : ℝ) ^ (2 * t)\n    let circleFreeEnergy : ℝ :=\n      -2 * volumeFactor *\n        ((Finset.range (r + 1)).sum fun k =>\n          hyperbolicPolynomial.coeff k * (Nat.factorial (2 * k + 1) : ℝ) /\n            (2 * Real.pi) ^ (2 * k + 2) *\n            (((Finset.Icc 1 k).sum fun m =>\n                zetaFactor (k + 1 - m) * zeta (2 * m) * zeta (2 * (k - m) + 3))\n              - zetaFactor (k + 1) / 2 * zeta (2 * k + 3)\n              + 2 * zetaFactor (k + 1) * zeta (2 * k + 2) * Real.log 2))\n    let gammaRatio : ℝ :=\n      (Finset.range (2 * r + 1)).prod fun j => (1 / 2 : ℝ) - (r : ℝ) + (j : ℝ)\n    let sphereFactorial : ℝ := (Nat.factorial (2 * r + 2) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The product-space free energy in the source's zeta prescription is\n\n$$\n\\begin{aligned}\nF_{\\mathrm{ren}}\\bigl[H^{2r+2}\\times S^1\\bigr]\n={}&-2c\\sum_{k=0}^{r}\\frac{b_k(2k+1)!}{(2\\pi)^{2k+2}}\n\\Biggl[\\sum_{m=1}^{k} E_{k+1-m}\\,\\zeta(2m)\\,\\zeta(2k+3-2m)\\\\\n&\\hspace{2.5em}-\\frac{E_{k+1}}{2}\\,\\zeta(2k+3)\n+2E_{k+1}\\,\\zeta(2k+2)\\log 2\\Biggr].\n\\end{aligned}\n$$",
+      "id": "circle-free-energy",
+      "lean_fragment": "    let circleFreeEnergy : ℝ :=\n      -2 * volumeFactor *\n        ((Finset.range (r + 1)).sum fun k =>\n          hyperbolicPolynomial.coeff k * (Nat.factorial (2 * k + 1) : ℝ) /\n            (2 * Real.pi) ^ (2 * k + 2) *\n            (((Finset.Icc 1 k).sum fun m =>\n                zetaFactor (k + 1 - m) * zeta (2 * m) * zeta (2 * (k - m) + 3))\n              - zetaFactor (k + 1) / 2 * zeta (2 * k + 3)\n              + 2 * zetaFactor (k + 1) * zeta (2 * k + 2) * Real.log 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sphere free energy in the same prescription is\n\n$$\n\\begin{aligned}\nF_{\\mathrm{ren}}\\bigl[S^{2r+3}\\bigr]\n={}&\\frac{G_r}{2(2r+2)!}\\log 2\\\\\n&+\\sum_{k=1}^{r+1}\n\\left(\\sum_{n=k}^{r+1}\n\\frac{(-1)^{k+1}a_n(1-2^{2k})(2n-2k+1)_{2k}}\n     {2^{2k+2n}\\pi^{2k}(2r+2)!}\\right)\\zeta(2k+1).\n\\end{aligned}\n$$",
+      "id": "sphere-free-energy",
+      "lean_fragment": "    let gammaRatio : ℝ :=\n      (Finset.range (2 * r + 1)).prod fun j => (1 / 2 : ℝ) - (r : ℝ) + (j : ℝ)\n    let sphereFactorial : ℝ := (Nat.factorial (2 * r + 2) : ℝ)\n    let sphereFreeEnergy : ℝ :=\n      gammaRatio / (2 * sphereFactorial) * Real.log 2 +\n        ((Finset.Icc 1 (r + 1)).sum fun k =>\n          ((Finset.Icc k (r + 1)).sum fun n =>\n            let risingFactorial : ℝ :=\n              (Finset.range (2 * k)).prod fun j => ((2 * (n - k) + 1 + j : ℕ) : ℝ)\n            (-1 : ℝ) ^ (k + 1) * spherePolynomial.coeff n * (1 - 2 ^ (2 * k)) *\n              risingFactorial / (2 ^ (2 * k + 2 * n) * Real.pi ^ (2 * k) * sphereFactorial)) *\n            zeta (2 * k + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nF_{\\mathrm{ren}}\\bigl[H^{p+1}\\times S^1\\bigr]\n=F_{\\mathrm{ren}}\\bigl[S^{p+2}\\bigr].\n$$",
+      "id": "renormalized-free-energy-equality",
+      "lean_fragment": "    circleFreeEnergy = sphereFreeEnergy",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9e3dddbad4fe20d442d50f714ea76c341850681f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target gives the exact equality between the two explicit finite expressions for every positive odd defect dimension under the paper’s zeta regularization. It uses real polynomial coefficients and finite products to spell out the gamma quotient and rising factorials.",
+      "credit": "Tatsuma Nishioka and Yoshiki Sato state the circle equality at the end of their section on odd defect dimension and report checking it in finitely many dimensions. They credit D. Rodríguez-Gómez and J. G. Russo for the broader conjectures and for earlier equalities of finite parts in low odd dimensions.",
+      "motivation": "The authors compare the universal free energy of a conformally coupled free scalar on a product of hyperbolic space with a circle and on a round sphere of the same odd dimension. The circle spectrum receives a separate evaluation. An equality in every such dimension would give identities among Riemann zeta values and the natural logarithm of two.",
+      "statement": "Consider a conformally coupled free scalar on $H^{p+1}\\times S^1$ with Dirichlet boundary conditions on the hyperbolic factor, and on the round sphere $S^{p+2}$. Use the zeta regularization specified below. Prove that for every positive odd integer $p$ the renormalized free energies agree.\n\n$$\nF_{\\mathrm{ren}}\\bigl[H^{p+1}\\times S^1\\bigr]\n=F_{\\mathrm{ren}}\\bigl[S^{p+2}\\bigr].\n$$",
+      "title": "Free energy equality for a hyperbolic space times a circle and a sphere"
+    },
+    "zh": {
+      "contribution": "Lean 目标在原文的泽塔正则化下，对每个正奇数缺陷维数断言两个显式有限表达式精确相等，并用实系数多项式及有限乘积表达谱系数、伽马函数之比与上升阶乘。",
+      "credit": "Tatsuma Nishioka 和 Yoshiki Sato 在处理奇数缺陷维数的分节末尾明确提出圆周情形，并报告有限维数的校验。他们将更广的猜想以及较低奇数维度的有限项先例归功于 D. Rodríguez-Gómez 和 J. G. Russo。",
+      "motivation": "作者比较共形耦合自由标量场在双曲空间与圆周的乘积上和同维圆球面上的普适自由能。由于圆周的谱简并度需要单独处理，作者另行计算这两侧的自由能。若等式在每个相应奇数维度成立，便能得到黎曼泽塔值与二的自然对数之间的恒等式。",
+      "statement": "考虑 $H^{p+1}\\times S^1$ 和圆球面 $S^{p+2}$ 上的共形耦合自由标量场，在乘积空间的双曲因子上施加狄利克雷边界条件。采用下述泽塔函数正则化，证明对每个正奇整数 $p$，两者的重整化自由能相等。\n\n$$\nF_{\\mathrm{ren}}\\bigl[H^{p+1}\\times S^1\\bigr]\n=F_{\\mathrm{ren}}\\bigl[S^{p+2}\\bigr].\n$$",
+      "title": "双曲空间与圆周的乘积和球面的自由能等式"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-233447-3601-HyperbolicCircleSphereFreeEnergyEquality",
+  "review_scope": {
+    "boundary_cases": "The zero dimension index gives defect dimension one. The hyperbolic product and the inner circle sum at the zero summation index are empty, and the sphere sums both retain their first term.",
+    "correspondence": {
+      "conclusion": "The circle-product energy equals the same-dimensional round-sphere energy as a real number, for every natural dimension index.",
+      "correspondence": "The odd defect dimension is twice the Lean index plus one. The final equality compares the finite formulas from sections four and three in the same order as the paper.",
+      "definitions": "The even hyperbolic Plancherel coefficients, signed odd sphere coefficients, finite free energies and the factors from their gamma functions are all specified by the cited equations.",
+      "hypotheses": "The scalar is free and conformally coupled. The product uses a common radius and the Dirichlet boundary condition on the hyperbolic factor. The defect dimension is a positive odd integer.",
+      "reviewer": "site-review-WNety2EJ5ojpYl0v5KCC6LQyKUwB0ad97JBQC7pXueo",
+      "scope": "This is the explicitly stated circle case at codimension two. The more general comparison also covers sphere factors of higher dimension.",
+      "source_statement": "Equation four dot fifty-two at the end of section four dot two dot two asks whether the two explicit renormalized free energies are equal for the whole odd-parameter branch."
+    },
+    "dependencies": "Mathlib supplies the Riemann zeta function, real logarithm, pi, natural factorials, real polynomials and finite sums and products.",
+    "domains": "The dimension index and all summation indices are natural numbers. Both finite expressions and their equality are in the real numbers.",
+    "nonvacuity": "Every natural index is allowed, and both quantities are explicit finite real expressions with nonzero denominators at each index.",
+    "preparer": "site-publication-9e3dddbad4fe20d442d50f714ea76c341850681f",
+    "reviewer": "site-review-WNety2EJ5ojpYl0v5KCC6LQyKUwB0ad97JBQC7pXueo",
+    "source_sha256": "9282ffc33284b8295556bc0ac714db92fa8993d5511c84517e50f1d82ec91d4c",
+    "target_digest": "d8a08acbf12013982a30b210f8367a3241932382c48666c45ab34f60e471076d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tatsuma Nishioka",
+      "Yoshiki Sato"
+    ],
+    "locator": "End of section four dot two dot two, on printed page thirty-two, at equation four dot fifty-two and the paragraph immediately following it.",
+    "path": "README.md",
+    "prior_credit": "Nishioka and Sato explicitly pose the circle case. Their introduction credits D. Rodríguez-Gómez and J. G. Russo for the broader conjectures. The later comparison also credits them for the equality of the finite parts in low odd dimensions.",
+    "revision": "9e3dddbad4fe20d442d50f714ea76c341850681f",
+    "sha256": "9282ffc33284b8295556bc0ac714db92fa8993d5511c84517e50f1d82ec91d4c"
+  },
+  "source_digest": "9282ffc33284b8295556bc0ac714db92fa8993d5511c84517e50f1d82ec91d4c",
+  "sources": {
+    "README.md": {
+      "sha256": "9282ffc33284b8295556bc0ac714db92fa8993d5511c84517e50f1d82ec91d4c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℕ,\n    let zeta : ℕ → ℝ := fun n => (riemannZeta (n : ℂ)).re\n    let spherePolynomial : Polynomial ℝ :=\n      (Finset.range (r + 1)).prod fun j =>\n        Polynomial.X - Polynomial.C ((j : ℝ) ^ 2)\n    let hyperbolicPolynomial : Polynomial ℝ :=\n      (Finset.range r).prod fun j =>\n        Polynomial.X + Polynomial.C (((j : ℝ) + 1 / 2) ^ 2)\n    let volumeFactor : ℝ := (-1 : ℝ) ^ (r + 1) / (Nat.factorial (2 * r + 1) : ℝ)\n    let zetaFactor : ℕ → ℝ := fun t => 1 - 1 / (2 : ℝ) ^ (2 * t)\n    let circleFreeEnergy : ℝ :=\n      -2 * volumeFactor *\n        ((Finset.range (r + 1)).sum fun k =>\n          hyperbolicPolynomial.coeff k * (Nat.factorial (2 * k + 1) : ℝ) /\n            (2 * Real.pi) ^ (2 * k + 2) *\n            (((Finset.Icc 1 k).sum fun m =>\n                zetaFactor (k + 1 - m) * zeta (2 * m) * zeta (2 * (k - m) + 3))\n              - zetaFactor (k + 1) / 2 * zeta (2 * k + 3)\n              + 2 * zetaFactor (k + 1) * zeta (2 * k + 2) * Real.log 2))\n    let gammaRatio : ℝ :=\n      (Finset.range (2 * r + 1)).prod fun j => (1 / 2 : ℝ) - (r : ℝ) + (j : ℝ)\n    let sphereFactorial : ℝ := (Nat.factorial (2 * r + 2) : ℝ)\n    let sphereFreeEnergy : ℝ :=\n      gammaRatio / (2 * sphereFactorial) * Real.log 2 +\n        ((Finset.Icc 1 (r + 1)).sum fun k =>\n          ((Finset.Icc k (r + 1)).sum fun n =>\n            let risingFactorial : ℝ :=\n              (Finset.range (2 * k)).prod fun j => ((2 * (n - k) + 1 + j : ℕ) : ℝ)\n            (-1 : ℝ) ^ (k + 1) * spherePolynomial.coeff n * (1 - 2 ^ (2 * k)) *\n              risingFactorial / (2 ^ (2 * k + 2 * n) * Real.pi ^ (2 * k) * sphereFactorial)) *\n            zeta (2 * k + 1))\n    circleFreeEnergy = sphereFreeEnergy\n",
+    "state": "preparing",
+    "target_digest": "d8a08acbf12013982a30b210f8367a3241932382c48666c45ab34f60e471076d"
+  },
+  "target_id": "proposition"
+}
