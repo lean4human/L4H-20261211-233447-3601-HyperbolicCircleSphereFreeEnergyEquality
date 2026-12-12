@@ -24,6 +24,30 @@
           "value": "猜想在从三维开始的每个奇数维度比较两个显式求出的泽塔正则化自由能，由此得到黎曼泽塔值与二的自然对数之间的恒等式。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero dimension index gives defect dimension one. The hyperbolic product and the inner circle sum at the zero summation index are empty, and the sphere sums both retain their first term.",
+        "correspondence": {
+          "conclusion": "The circle-product energy equals the same-dimensional round-sphere energy as a real number, for every natural dimension index.",
+          "correspondence": "The odd defect dimension is twice the Lean index plus one. The final equality compares the finite formulas from sections four and three in the same order as the paper.",
+          "definitions": "The even hyperbolic Plancherel coefficients, signed odd sphere coefficients, finite free energies and the factors from their gamma functions are all specified by the cited equations.",
+          "hypotheses": "The scalar is free and conformally coupled. The product uses a common radius and the Dirichlet boundary condition on the hyperbolic factor. The defect dimension is a positive odd integer.",
+          "reviewer": "site-review-WNety2EJ5ojpYl0v5KCC6LQyKUwB0ad97JBQC7pXueo",
+          "scope": "This is the explicitly stated circle case at codimension two. The more general comparison also covers sphere factors of higher dimension.",
+          "source_statement": "Equation four dot fifty-two at the end of section four dot two dot two asks whether the two explicit renormalized free energies are equal for the whole odd-parameter branch."
+        },
+        "dependencies": "Mathlib supplies the Riemann zeta function, real logarithm, pi, natural factorials, real polynomials and finite sums and products.",
+        "domains": "The dimension index and all summation indices are natural numbers. Both finite expressions and their equality are in the real numbers.",
+        "evidence": {
+          "audit_sha256": "6ec2cadd1eb70692e3b825d8bcba33257930b3ddc6ae014545ae49e03a7baf1b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "acd2cedf77ad9a11271ba6f8efda7485d0f56be80476e3a379f6bee6c323e264"
+        },
+        "nonvacuity": "Every natural index is allowed, and both quantities are explicit finite real expressions with nonzero denominators at each index.",
+        "preparer": "site-publication-9e3dddbad4fe20d442d50f714ea76c341850681f",
+        "reviewer": "site-review-WNety2EJ5ojpYl0v5KCC6LQyKUwB0ad97JBQC7pXueo",
+        "source_sha256": "9282ffc33284b8295556bc0ac714db92fa8993d5511c84517e50f1d82ec91d4c",
+        "target_digest": "d8a08acbf12013982a30b210f8367a3241932382c48666c45ab34f60e471076d"
+      },
       "source": {
         "authors": [
           "Tatsuma Nishioka",
@@ -35,7 +59,7 @@
         "revision": "9e3dddbad4fe20d442d50f714ea76c341850681f",
         "sha256": "9282ffc33284b8295556bc0ac714db92fa8993d5511c84517e50f1d82ec91d4c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d8a08acbf12013982a30b210f8367a3241932382c48666c45ab34f60e471076d"
     }
   }
