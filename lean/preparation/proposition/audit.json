@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural index begins at zero, which yields the original three-dimensional comparison with defect dimension one.",
+      "clause": "odd-parameter-and-field",
+      "conclusion": "The single natural-number binder carries the full dimensional range of the free energy equality in the question.",
+      "definitions": "The common total dimension is twice the natural index plus three, with a hyperbolic factor of dimension twice the index plus two and a one-dimensional circle.",
+      "dependencies": "The formal expressions use the real part of Mathlib’s Riemann zeta function at positive integer arguments above one.",
+      "hypotheses": "The free scalar is conformally coupled. The hyperbolic factor uses the Dirichlet boundary condition and the stated zeta prescription.",
+      "nonvacuity": "The natural-number domain includes zero and every successor, and it needs no further existence hypothesis.",
+      "quantifiers": "Every positive odd defect dimension has a unique natural index obtained by removing one and dividing by two. The binder ranges over every such index.",
+      "scope_and_credit": "The odd-parameter heading of Nishioka and Sato’s circle calculation and the odd-sphere formula specify the scope of their circle question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The circle formula and the odd-sphere prescription include the lowest positive odd defect dimension with the same radius convention.",
+      "clause": "shared-radius-and-finite-parts",
+      "conclusion": "The two renormalized free energies reduce to their finite expressions because the circle product and odd sphere have zero anomaly in this prescription.",
+      "definitions": "The paper’s common radius follows from the metric in equation two dot four. Its odd-parameter finite terms are represented by the two real expressions.",
+      "dependencies": "The manuscript uses equations four dot fifty and three dot nineteen for the anomaly-free formulas and equation four dot thirty-two for the circle spectrum.",
+      "hypotheses": "The circle and the hyperbolic factor have a common radius, and the product uses the Dirichlet spectral prescription of section four.",
+      "nonvacuity": "Every natural index gives a specialization of the fixed metric and yields two finite expressions with defined denominators.",
+      "quantifiers": "Both evaluated expressions use the same arbitrary natural index, so both compare spaces of the same odd total dimension.",
+      "scope_and_credit": "The physical specialization comes from Nishioka and Sato’s calculation for the circle, which treats its angular degeneracy separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the lowest dimension the sphere polynomial is the degree-one monomial and the hyperbolic polynomial is the empty product equal to one.",
+      "clause": "coefficient-polynomials",
+      "conclusion": "Taking the real polynomial coefficient at each degree yields the signed sphere coefficient and the even hyperbolic Plancherel coefficient.",
+      "definitions": "The sphere polynomial uses the squared spectral variable and subtracts the integer squares. The hyperbolic polynomial adds the squares of the shifted half-integers.",
+      "dependencies": "Mathlib real polynomials and finite products implement equations three dot ten and four dot sixteen through their exact factors.",
+      "hypotheses": "The substitutions use the paper’s odd sphere and even hyperbolic case, as those are the parities selected by the defect dimension.",
+      "nonvacuity": "Both products are finite at every index, and their monic leading coefficients give valid coefficients in the later sums.",
+      "quantifiers": "The two products run over natural indices up to the outer dimension parameter, with the upper factor included only for the sphere.",
+      "scope_and_credit": "The coefficient conventions come from the two source equations. The sphere sign absorbed into the coefficients is tracked in the sphere audit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the volume factor equals negative one, the gamma quotient is one half and the first power-of-two factor is three quarters.",
+      "clause": "normalization-and-special-functions",
+      "conclusion": "The normalization uses the real exponential powers, factorials and natural logarithm occurring in the two source formulas.",
+      "definitions": "The even hyperbolic volume factor has the parity sign and factorial prescribed by the paper. The gamma quotient is the product of consecutive factors starting at one half minus the index.",
+      "dependencies": "The real logarithm and factorial casts come from Mathlib. The gamma quotient uses the gamma recurrence between two half-integer arguments over an integer number of steps.",
+      "hypotheses": "Natural factorial arguments give nonzero real factorials. A rising factorial is a finite product of the length given by its subscript.",
+      "nonvacuity": "The real factorials, powers of two and powers of pi that occur as denominators are nonzero for every admissible index.",
+      "quantifiers": "The natural index determines the volume factor and the length of the gamma quotient product. The power-of-two factor is used at positive integer indices.",
+      "scope_and_credit": "Equation four dot eight supplies the even hyperbolic volume, and equations three dot nineteen and four dot fifty-one supply the remaining factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At external index zero the internal sum is empty, and the odd-zeta correction and the logarithmic term both remain.",
+      "clause": "circle-free-energy",
+      "conclusion": "The full expression retains negative twice the volume factor, the factorial over the power of twice pi, the negative half-weight zeta term and the positive logarithmic term.",
+      "definitions": "The even zeta argument is twice the internal index, and the odd one is three plus twice the difference of the external and internal indices. The remaining terms use the external index.",
+      "dependencies": "The expression uses the finite hyperbolic coefficients, factorials, pi, the real zeta evaluations and the natural logarithm supplied in the preceding definitions.",
+      "hypotheses": "The internal index is at most the external index, so both natural-number differences in the factor and odd zeta argument agree with the ordinary integer differences in the source.",
+      "nonvacuity": "The external sum always contains its zero index, and the zeta arguments that actually occur are all strictly greater than one.",
+      "quantifiers": "The external sum runs from zero to the dimension index, and the internal sum runs from one up to the external index, both with their upper endpoints included.",
+      "scope_and_credit": "The full odd-parameter circle expression is equation four dot fifty-one, obtained after the two anomaly coefficients vanish in equation four dot fifty.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the lowest dimension both index sets select one. That term uses the leading sphere coefficient and the rising product with two factors.",
+      "clause": "sphere-free-energy",
+      "conclusion": "The summand keeps the power-of-two subtraction, the rising factorial with twice the first index as its length, and the original powers of two and pi and sphere factorial in the denominator.",
+      "definitions": "The log coefficient uses the half-integer gamma quotient over twice the sphere factorial. The signed polynomial coefficient leaves the sign from the first index plus one.",
+      "dependencies": "The sphere gamma quotient comes from the gamma recurrence. The signed sphere coefficients come from the odd branch of equation three dot ten.",
+      "hypotheses": "The second index is at least the first, so the natural subtraction in the rising factorial agrees with the source and its starting value is at least one.",
+      "nonvacuity": "Both sums include their upper bounds for every natural dimension index, and all denominators in the formula are nonzero.",
+      "quantifiers": "The first index ranges from one to the dimension index plus one. The second index ranges from the first index to that same upper bound.",
+      "scope_and_credit": "The formula is the complete odd-sphere free energy in equation three dot nineteen, with its natural-log term and positive odd zeta arguments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal equality includes defect dimension one. The finite range checked by the authors imposes no upper bound on the conjecture.",
+      "clause": "renormalized-free-energy-equality",
+      "conclusion": "The left side is the circle-product energy and the right side is the sphere energy, in the order of equation four dot fifty-two.",
+      "definitions": "The two sides are the circle-product and round-sphere finite free energies under the same zeta regularization.",
+      "dependencies": "The exact equality of the two real expressions is the sole proof obligation. It uses the two evaluated formulas and their definitions.",
+      "hypotheses": "The common radius and hyperbolic Dirichlet conditions are fixed by the formulas, and no cutoff or extra proof hypothesis enters the equality.",
+      "nonvacuity": "The target supplies explicit real values on both sides for every dimension index, with no antecedent that could make the equality vacuous.",
+      "quantifiers": "The final equality is inside the outer natural-number binder and asserts the comparison for every positive odd defect dimension.",
+      "scope_and_credit": "Nishioka and Sato explicitly state this circle equality in section four dot two dot two and report finite checks alongside the open analytic question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "acd2cedf77ad9a11271ba6f8efda7485d0f56be80476e3a379f6bee6c323e264",
+  "repository": "lean4human/L4H-20261211-233447-3601-HyperbolicCircleSphereFreeEnergyEquality",
+  "reviewer_operation": "site-review-WNety2EJ5ojpYl0v5KCC6LQyKUwB0ad97JBQC7pXueo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the full quantified equality of equation four dot fifty-two, its physical and parity assumptions and the two complete finite formulas in equations four dot fifty-one and three dot nineteen. Each coefficient convention, normalization and endpoint used by the formulas is covered. The lowest positive defect dimension is included. The source treats the circle separately, and the Lean target expresses the equality of the evaluated finite terms in that scope.",
+  "source_digest": "9282ffc33284b8295556bc0ac714db92fa8993d5511c84517e50f1d82ec91d4c",
+  "target_id": "proposition"
+}
